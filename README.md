@@ -1,14 +1,57 @@
 # Assistência Técnica de Celulares — API REST
 
 Sistema de gerenciamento de serviços de uma oficina de manutenção de celular (projeto **G26**, disciplina
-*Padrões de Projeto*, UMC — Engenharia de Software). A API registra clientes e orçamentos, calcula o valor
-dos serviços com adicionais e descontos e controla a aprovação do orçamento.
+*Padrões de Projeto*, 5º semestre, UMC — Engenharia de Software). A API registra clientes e orçamentos, calcula o valor
+dos serviços com adicionais e descontos e controla a aprovação do orçamento. O projeto tem duas versões: o **M1**,
+versão web, e o **M2**, que refez o sistema como API REST em Spring Boot, mantendo os padrões do M1. Este README
+descreve o **M2**, a versão atual.
 
 **Autora:** Beatriz Oliveira
 
 ## Tecnologias
 
 Java 21 · Spring Boot 3.3.5 (Web, Data JPA, Security) · MySQL · JUnit 5 · Mockito · Maven
+
+## Versões
+
+O projeto tem duas versões, uma para cada avaliação da disciplina *Padrões de Projeto* (5º semestre, UMC).
+Este README descreve o **M2**, a versão atual.
+
+### M1 — versão web
+
+**Especificação do professor (25/09/2026):** entidades fictícias com 10 ou mais atributos; padrões DAO, MVC,
+Command, Factory Method e Builder; funcionalidades inserir, deletar, atualizar, consultar por id e consultar todos,
+mais uma que automatize algum processo de negócio; relacionamentos 1:1 e 1:n entre as entidades; apresentação em
+29 ou 30/09/2026.
+
+**Implementado:** aplicação web Java (JSP + Servlet, NetBeans Ant, Tomcat, JDBC/MySQL) com 5 entidades
+(`Cliente`, `Aparelho`, `Orcamento`, `Peca`, `Servico`); padrão Command Factory (`ICommand` + 25 ações em
+`br.com.commandfactory.controller`, instanciadas por reflexão nos servlets `Manter*`); DAOs JDBC (`AparelhoDAO`,
+`ClienteDAO`, `OrcamentoDAO`, `PecaDAO`, `ServicoDAO`); banco `assistencia` (`assistencia.sql`).
+
+### M2 — API REST (versão atual)
+
+**Especificação do professor (04/11/2026):** entidades fictícias com 10 ou mais atributos; padrões estudados em
+aula, com Decorator obrigatório (sem framework); SOLID; Calistenia de Objetos; testes unitários automatizados;
+hospedagem no GitHub com README adequado; padrões REST API; relacionamentos 1:1 e 1:n; bônus: NoSQL, Spring
+Security e deploy profissional; apresentação em 25/11 ou 01/12/2026.
+
+**Implementado:** API REST em Java 21 com Spring Boot 3.3.5 (Web, Data JPA, Security), MySQL (ou H2 no modo
+demonstração); Decorator nos adicionais, Strategy nos descontos, Command, Factory Method, Builder, DAO e MVC —
+detalhados na seção de padrões abaixo.
+
+### O que o M2 manteve do M1
+
+| Padrão do M1 | Onde está no M2 |
+|---|---|
+| DAO | `OrcamentoDAO`, `ClienteDAO` e as implementações `*DAOJpa` |
+| MVC | controllers (`api`), domínio (Model) e respostas JSON (View) |
+| Command | pacote `comando` |
+| Factory Method | `FabricaDeComandos` (reflexão) |
+| CRUD + processo de negócio | `POST`, `GET` (um e todos), `PUT`, `DELETE` e a aprovação por `PATCH` |
+
+Limites assumidos: as entidades têm getters e mais de duas variáveis de instância, porque o requisito pede
+10 ou mais atributos.
 
 ## Funcionalidades
 
@@ -17,6 +60,13 @@ Java 21 · Spring Boot 3.3.5 (Web, Data JPA, Security) · MySQL · JUnit 5 · Mo
   adicionais (película protetora, garantia estendida, urgência) e o orçamento aceita uma regra de desconto.
 - **Aprovação ou recusa** do orçamento (só vale se estiver pendente e dentro da validade).
 - **Autenticação e papéis** (ADMIN e ATENDENTE).
+- **Interface web simples** servida pela própria API (login, clientes, novo orçamento, orçamentos).
+
+### Planejado / fora do escopo
+
+- Escolher o desconto por data (`DescontoPorData`) pela API — a regra existe no domínio, mas a API só oferece
+  `SEM_DESCONTO` e `A_VISTA`.
+- Persistência NoSQL e deploy — bônus não feitos.
 
 ## Relacionamentos
 
@@ -38,41 +88,16 @@ Java 21 · Spring Boot 3.3.5 (Web, Data JPA, Security) · MySQL · JUnit 5 · Mo
 | **Builder** (interface fluente, classe interna) | `Aparelho.builder()`, `Orcamento.builder()` |
 | **Template Method** | `AdicionalDecorator` (cada adicional informa só nome e valor) |
 | **DAO** (Data Access Object) + **DIP** | `OrcamentoDAO` e `ClienteDAO` (interfaces no domínio), implementadas por `OrcamentoDAOJpa` e `ClienteDAOJpa` |
-| **MVC** | Model = `dominio`; View = JSON (DTOs `*Response`); Controller = `OrcamentoController` e `ClienteController` |
-| **Command** | `Comando`, `ComandoBase` e 9 comandos `<Operacao>Comando` (um por operação do CRUD e a aprovação) |
+| **MVC** | Model = `dominio`; View = JSON (DTOs `*Response`) e a interface web; Controller = `OrcamentoController` e `ClienteController` |
+| **Command** | `Comando`, `ComandoBase` e 11 comandos `<Operacao>Comando` (um por operação do CRUD e a aprovação) |
 | **Factory Method** (reflexão, como na Aula 07) | `FabricaDeComandos` cria `<Operacao>Comando` com `Class.forName`, só para operações da lista de permitidos |
 | **SOLID** | SRP (camadas e classes pequenas), OCP (novos adicionais e descontos sem alterar o orçamento), LSP (qualquer `ItemOrcamento` substitui outro), DIP (serviços dependem de interfaces) |
-| **Calistenia de Objetos** | sem `else`, objetos de valor (`Dinheiro`, `Imei`), coleção exposta somente leitura |
-
-### Continuidade do M1
-
-Tudo o que o M1 exigia continua presente no M2:
-
-| Padrão do M1 | Onde está no M2 |
-|---|---|
-| DAO | `OrcamentoDAO`, `ClienteDAO` e as implementações `*DAOJpa` |
-| MVC | controllers (`api`), domínio (Model) e respostas JSON (View) |
-| Command | pacote `comando` |
-| Factory Method | `FabricaDeComandos` (reflexão) |
-| Builder | `Aparelho.builder()` e `Orcamento.builder()` |
-| CRUD + processo de negócio | `POST`, `GET` (um e todos), `PUT`, `DELETE` e a aprovação por `PATCH` |
-
-Limites assumidos: as entidades têm getters e mais de duas variáveis de instância, porque o requisito pede
-10 ou mais atributos.
+| **Calistenia de Objetos** (parcial) | sem `else`, objetos de valor (`Dinheiro`, `Imei`), coleção exposta somente leitura |
 
 ## Diagramas
 
-[diagramas-classes.drawio](https://github.com/user-attachments/files/35712557/diagramas-classes.drawio)
-<img width="1650" height="760" alt="classes-4-command-factory" src="https://github.com/user-attachments/assets/8469cd65-2a9a-413e-902e-a23785e6eb40" />
-
-<img width="1650" height="760" alt="classes-4-command-factory" src="https://github.com/user-attachments/assets/9a6e4a0a-d53b-4290-96d5-1e6649aeb4e1" />
-
-<img width="1541" height="654" alt="diagramas-classes(3)-Classes 4 - Command e Factory Method drawio" src="https://github.com/user-attachments/assets/51cb9ef5-c575-44af-839f-faeffb615f61" />
-
-<img width="2161" height="920" alt="diagramas-classes-Classes 2 - Padroes drawio" src="https://github.com/user-attachments/assets/a9dbb76c-53c0-4037-ac26-f6897934fd3f" />
-
-<img width="1241" height="940" alt="diagramas-classes-Classes 1 - Dominio drawio" src="https://github.com/user-attachments/assets/1e70e6ac-6af6-4c69-a89c-e4e7a0e33488" />
-
+Os diagramas de classes e de sequência (arquivos draw.io e imagens) ficam em `docs/diagramas/` no projeto local e
+são mantidos pela autora — não estão neste repositório.
 
 ## Como executar
 
@@ -93,15 +118,15 @@ Se `ADMIN_PASSWORD` não for definida, nenhum administrador é criado e não ser
 
 ```bash
 # Linux/macOS
-export DB_PASSWORD='sua-senha-do-mysql'
-export ADMIN_PASSWORD='Admin12345'
+export DB_PASSWORD=<redacted>
+export ADMIN_PASSWORD=<redacted>
 mvn spring-boot:run
 ```
 
 ```powershell
 # Windows (PowerShell)
-$env:DB_PASSWORD="sua-senha-do-mysql"
-$env:ADMIN_PASSWORD="Admin12345"
+$env:DB_PASSWORD=<redacted>
+$env:ADMIN_PASSWORD=<redacted>
 mvn spring-boot:run
 ```
 
@@ -110,22 +135,22 @@ mvn spring-boot:run
 Usa um banco H2 em memória; os dados somem ao encerrar.
 
 ```bash
-export ADMIN_PASSWORD='Admin12345'
+export ADMIN_PASSWORD=<redacted>
 mvn spring-boot:run -Dspring-boot.run.profiles=demo
 ```
 
-A API sobe em `http://localhost:8080`.
+A API sobe em `http://localhost:8081`. A interface web abre no navegador nesse mesmo endereço.
 
 ## Endpoints
 
-Autenticação: **HTTP Basic** (`-u login:senha`). Use **HTTPS** em produção.
-
-| Método e rota | Descrição | Papéis | Sucesso |
+| Método e rota | O quê | Quem pode | Resposta |
 |---|---|---|---|
 | `POST /api/clientes` | cadastra cliente | ADMIN, ATENDENTE | 201 |
 | `GET /api/clientes` | lista clientes | ADMIN, ATENDENTE | 200 |
 | `GET /api/clientes/{id}` | busca cliente | ADMIN, ATENDENTE | 200 |
-| `POST /api/orcamentos` | cria orçamento (aparelho e itens aninhados) | ADMIN, ATENDENTE | 201 |
+| `PUT /api/clientes/{id}` | atualiza cliente | ADMIN, ATENDENTE | 200 |
+| `DELETE /api/clientes/{id}` | remove cliente | **ADMIN** | 204 |
+| `POST /api/orcamentos` | cria orçamento | ADMIN, ATENDENTE | 201 |
 | `GET /api/orcamentos` | lista orçamentos | ADMIN, ATENDENTE | 200 |
 | `GET /api/orcamentos/{id}` | busca orçamento | ADMIN, ATENDENTE | 200 |
 | `PUT /api/orcamentos/{id}` | atualiza prazo, garantia, técnico e observações (só orçamento pendente) | ADMIN, ATENDENTE | 200 |
@@ -140,17 +165,17 @@ Erros: `401` sem credenciais · `403` papel sem permissão · `400` dado inváli
 
 ```bash
 # 1) criar um atendente (como ADMIN)
-curl -u admin:Admin12345 -H "Content-Type: application/json" -X POST localhost:8080/api/usuarios \
+curl -u admin:Admin12345 -H "Content-Type: application/json" -X POST localhost:8081/api/usuarios \
   -d '{"login":"maria","senha":"Senha1234","papel":"ATENDENTE"}'
 
 # 2) cadastrar um cliente
-curl -u maria:Senha1234 -H "Content-Type: application/json" -X POST localhost:8080/api/clientes \
-  -d '{"nome":"Maria Silva","cpf":"12345678901","telefone":"11999990000","email":"maria@email.com"}'
+curl -u maria:Senha1234 -H "Content-Type: application/json" -X POST localhost:8081/api/clientes \
+  -d '{"nome":"Maria Silva","telefone":"11999990000","email":"maria@email.com"}'
 
 # 3) criar um orçamento para o cliente 1
-curl -u maria:Senha1234 -H "Content-Type: application/json" -X POST localhost:8080/api/orcamentos -d '{
+curl -u maria:Senha1234 -H "Content-Type: application/json" -X POST localhost:8081/api/orcamentos -d '{
   "clienteId": 1,
-  "aparelho": {"marca":"Samsung","modelo":"Galaxy A54","imei":"356938035643809","defeitoRelatado":"Tela trincada"},
+  "aparelho": {"imei":"356938035643809","defeitoRelatado":"Tela trincada","sistemaOperacional":"Android 14","armazenamento":"128 GB"},
   "itens": [
     {"descricao":"Troca de tela","preco":250.00,"adicionais":["PELICULA_PROTETORA","GARANTIA_ESTENDIDA"]},
     {"descricao":"Troca de bateria","preco":120.00}
@@ -159,11 +184,11 @@ curl -u maria:Senha1234 -H "Content-Type: application/json" -X POST localhost:80
 }'
 
 # 4) atualizar as condições do orçamento 1 (enquanto estiver pendente)
-curl -u maria:Senha1234 -H "Content-Type: application/json" -X PUT localhost:8080/api/orcamentos/1 \
+curl -u maria:Senha1234 -H "Content-Type: application/json" -X PUT localhost:8081/api/orcamentos/1 \
   -d '{"prazoEntregaDias":5,"garantiaDias":120,"tecnico":"Carlos","observacoes":"Cliente avisado"}'
 
 # 5) aprovar o orçamento 1
-curl -u maria:Senha1234 -H "Content-Type: application/json" -X PATCH localhost:8080/api/orcamentos/1/status \
+curl -u maria:Senha1234 -H "Content-Type: application/json" -X PATCH localhost:8081/api/orcamentos/1/status \
   -d '{"status":"APROVADO"}'
 ```
 
@@ -219,5 +244,10 @@ src/main/java/umc/devapp/assistencia/
 ├── infraestrutura/         JPA: entidades, mapeadores e implementações dos DAOs
 ├── seguranca/              Spring Security, usuários e papéis
 └── configuracao/           injeção de dependências
-docs/diagramas/             diagramas de classes e de sequência
+src/main/resources/static/  interface web (login, clientes, novo orçamento, orçamentos)
+docs/diagramas/             diagramas de classes e de sequência (mantidos pela autora)
 ```
+
+## Autora
+
+Beatriz Oliveira
