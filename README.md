@@ -1,12 +1,11 @@
 # Assistência Técnica de Celulares — API REST
 
-Sistema de gerenciamento de serviços de uma oficina de manutenção de celular (projeto **G26**, disciplina
+Sistema de manutenção de celulares (projeto **G26**, disciplina
 *Padrões de Projeto*, 5º semestre, UMC — Engenharia de Software). A API registra clientes e orçamentos, calcula o valor
 dos serviços com adicionais e descontos e controla a aprovação do orçamento. O projeto tem duas versões: o **M1**,
 versão web, e o **M2**, que refez o sistema como API REST em Spring Boot, mantendo os padrões do M1. Este README
 descreve o **M2**, a versão atual.
 
-**Autora:** Beatriz Oliveira
 
 ## Tecnologias
 
