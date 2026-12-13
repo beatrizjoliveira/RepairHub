@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistência Técnica - Consultar Todos os Clientes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar-app">
+  <div class="brand">
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+    <span>Assistência Técnica</span>
+  </div>
+</header>
+
+<main class="page-wrapper">
+
+  <nav class="nav-links">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+    <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
+    <a href="aparelho.html"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
+    <a href="orcamento.html"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
+    <a href="peca.html"><i class="fa-solid fa-box"></i> Peça</a>
+    <a href="servico.html"><i class="fa-solid fa-gear"></i> Serviço</a>
+    <a href="clientes.html" class="active"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
+    <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
+  </nav>
+
+  <!-- FORMULÁRIO DE CONSULTA GERAL -->
+  <form class="panel-card" action="ManterCliente" method="POST">
+    <div class="panel-header">
+      <i class="fa-solid fa-users"></i>
+      <h2>Consultar Todos os Clientes</h2>
+    </div>
+    <div class="panel-body">
+      <p style="margin-bottom: 20px;">Clique no botão abaixo para buscar e listar todos os clientes cadastrados no sistema.</p>
+      <div class="form-actions">
+        <input type="hidden" name="btnop" value="consultaTodos">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa-solid fa-magnifying-glass"></i> Consultar Clientes
+        </button>
+      </div>
+    </div>
+  </form>
+
+</main>
+
+</body>
+</html>

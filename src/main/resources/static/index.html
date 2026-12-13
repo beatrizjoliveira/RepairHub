@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistência Técnica</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Assistência Técnica de Celulares</h1>
+    <button id="sair" type="button" hidden>Sair</button>
+  </header>
+  <main>
+    <p id="aviso" role="status" hidden></p>
+
+    <form id="login" class="cartao estreito">
+      <h2>Entrar</h2>
+      <label>Usuário <input name="login" required autocomplete="username"></label>
+      <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+      <button>Entrar</button>
+    </form>
+
+    <div id="sistema" hidden>
+      <nav>
+        <button type="button" data-aba="clientes" class="ativa">Clientes</button>
+        <button type="button" data-aba="novo">Novo orçamento</button>
+        <button type="button" data-aba="orcamentos">Orçamentos</button>
+      </nav>
+
+      <section id="clientes">
+        <form id="formCliente" class="cartao grade">
+          <h2 id="tituloCliente">Cadastrar cliente</h2>
+          <label>Nome <input name="nome" required maxlength="255"></label>
+          <label>Telefone <input name="telefone" required maxlength="255"></label>
+          <label>E-mail <input name="email" type="email" required maxlength="255"></label>
+          <button id="salvarCliente">Cadastrar</button>
+          <button id="cancelarCliente" type="button" class="secundario" hidden>Cancelar edição</button>
+        </form>
+        <label class="filtro">Buscar cliente <input id="busca" type="search" placeholder="Nome"></label>
+        <div class="cartao rolagem">
+          <table>
+            <thead><tr><th>ID</th><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Ações</th></tr></thead>
+            <tbody id="listaClientes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="novo" hidden>
+        <form id="formOrcamento" class="cartao grade">
+          <h2>Novo orçamento</h2>
+          <label class="inteira">Cliente <select name="clienteId" id="selecaoCliente" required></select></label>
+          <label>Sistema operacional <input name="sistemaOperacional" required maxlength="255"></label>
+          <label>Armazenamento <input name="armazenamento" required maxlength="255"></label>
+          <label>IMEI (15 números) <input name="imei" required pattern="[0-9]{15}" maxlength="15" inputmode="numeric"></label>
+          <label>Defeito relatado <input name="defeito" required maxlength="255"></label>
+          <div id="itens" class="inteira"></div>
+          <button type="button" id="maisServico" class="secundario">+ Serviço</button>
+          <label>Desconto
+            <select name="desconto">
+              <option value="SEM_DESCONTO">Sem desconto</option>
+              <option value="A_VISTA">À vista</option>
+            </select>
+          </label>
+          <button class="inteira">Criar orçamento</button>
+        </form>
+      </section>
+
+      <section id="orcamentos" hidden>
+        <label class="filtro">Filtrar por status
+          <select id="filtroStatus">
+            <option value="">Todos</option>
+            <option value="PENDENTE">Pendentes</option>
+            <option value="APROVADO">Aprovados</option>
+            <option value="RECUSADO">Recusados</option>
+          </select>
+        </label>
+        <div id="listaOrcamentos"></div>
+      </section>
+    </div>
+  </main>
+
+  <template id="modeloItem">
+    <fieldset>
+      <legend>Serviço</legend>
+      <label>Descrição <input class="descricao" required maxlength="150"></label>
+      <label>Preço (R$) <input class="preco" type="number" min="0" step="0.01" required></label>
+      <div class="adicionais">
+        <label><input type="checkbox" value="PELICULA_PROTETORA"> Película (+R$ 25)</label>
+        <label><input type="checkbox" value="GARANTIA_ESTENDIDA"> Garantia estendida (+R$ 45)</label>
+        <label><input type="checkbox" value="URGENCIA"> Urgência (+30%)</label>
+      </div>
+      <button type="button" class="tirar secundario">Remover serviço</button>
+    </fieldset>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

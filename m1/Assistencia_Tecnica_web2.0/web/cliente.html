@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistência Técnica - Cliente</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar-app">
+  <div class="brand">
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+    <span>Assistência Técnica</span>
+  </div>
+</header>
+
+<main class="page-wrapper">
+
+  <nav class="nav-links">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+    <a href="cliente.html" class="active"><i class="fa-solid fa-user"></i> Cliente</a>
+    <a href="aparelho.html"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
+    <a href="orcamento.html"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
+    <a href="peca.html"><i class="fa-solid fa-box"></i> Peça</a>
+    <a href="servico.html"><i class="fa-solid fa-gear"></i> Serviço</a>
+    <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
+    <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
+  </nav>
+
+  <!-- CADASTRAR CLIENTE -->
+  <form class="panel-card" action="ManterCliente" method="POST">
+    <div class="panel-header">
+      <i class="fa-solid fa-plus"></i>
+      <h2>Cadastrar Cliente</h2>
+    </div>
+    <div class="panel-body form-grid">
+      <div class="form-field">
+        <label>Nome</label>
+        <input type="text" name="txtnome_cliente" placeholder="Nome completo" required>
+      </div>
+      <div class="form-field">
+        <label>Telefone</label>
+        <input type="text" name="txttelefone_cliente" placeholder="(00) 00000-0000" required>
+      </div>
+      <div class="form-field">
+        <label>E-mail</label>
+        <input type="email" name="txtemail_cliente" placeholder="cliente@exemplo.com">
+      </div>
+      <div class="form-actions">
+        <input type="hidden" name="btnop" value="cadastrar">
+        <button type="submit" class="btn btn-primary">
+  <i class="fa-solid fa-check"></i> Cadastrar Cliente
+</button>
+          
+        <input type="reset" value="Limpar" class="btn btn-secondary">
+      </div>
+    </div>
+  </form>
+
+  <!-- ATUALIZAR CLIENTE -->
+  <form class="panel-card" action="ManterCliente" method="POST">
+    <div class="panel-header">
+      <i class="fa-solid fa-pen"></i>
+      <h2>Atualizar Cliente</h2>
+    </div>
+    <div class="panel-body form-grid">
+      <div class="form-field">
+        <label>ID do Cliente</label>
+        <input type="number" name="txtid_cliente" placeholder="Ex.: 1" min="1" required>
+      </div>
+      <div class="form-field">
+        <label>Nome</label>
+        <input type="text" name="txtnome_cliente" placeholder="Novo nome" required>
+      </div>
+      <div class="form-field">
+        <label>Telefone</label>
+        <input type="text" name="txttelefone_cliente" placeholder="(00) 00000-0000" required>
+      </div>
+      <div class="form-field">
+        <label>E-mail</label>
+        <input type="email" name="txtemail_cliente" placeholder="cliente@exemplo.com">
+      </div>
+      <div class="form-actions">
+        <input type="hidden" name="btnop" value="atualizar">
+        <button type="submit" class="btn btn-primary">
+  <i class="fa-solid fa-check"></i> Atualizar Cliente
+</button>
+        <input type="reset" value="Limpar" class="btn btn-secondary">
+      </div>
+    </div>
+  </form>
+
+  <!-- DELETAR CLIENTE -->
+  <form class="panel-card" action="ManterCliente" method="POST" onsubmit="return confirm('Deseja realmente excluir este cliente?');">
+    <div class="panel-header">
+      <i class="fa-solid fa-trash"></i>
+      <h2>Deletar Cliente</h2>
+    </div>
+    <div class="panel-body form-grid">
+      <div class="form-field">
+        <label>ID do Cliente</label>
+        <input type="number" name="txtid_cliente" placeholder="Ex.: 1" min="1" required>
+      </div>
+      <div class="form-actions">
+          <input type="hidden" name="btnop" value="deletar">
+          
+        <input type="submit" value="Deletar Cliente" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
+      
+      
+      
+      </div>
+    </div>
+  </form>
+
+</main>
+
+</body>
+</html>

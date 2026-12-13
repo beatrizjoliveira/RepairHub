@@ -1,11 +1,12 @@
 # Assistência Técnica de Celulares — API REST
 
-Sistema de manutenção de celulares (projeto **G26**, disciplina
+Sistema de gerenciamento de serviços de uma oficina de manutenção de celular (projeto **G26**, disciplina
 *Padrões de Projeto*, 5º semestre, UMC — Engenharia de Software). A API registra clientes e orçamentos, calcula o valor
 dos serviços com adicionais e descontos e controla a aprovação do orçamento. O projeto tem duas versões: o **M1**,
 versão web, e o **M2**, que refez o sistema como API REST em Spring Boot, mantendo os padrões do M1. Este README
 descreve o **M2**, a versão atual.
 
+**Autora:** Beatriz Oliveira
 
 ## Tecnologias
 
@@ -63,8 +64,6 @@ Limites assumidos: as entidades têm getters e mais de duas variáveis de instâ
 
 ### Planejado / fora do escopo
 
-- Escolher o desconto por data (`DescontoPorData`) pela API — a regra existe no domínio, mas a API só oferece
-  `SEM_DESCONTO` e `A_VISTA`.
 - Persistência NoSQL e deploy — bônus não feitos.
 
 ## Relacionamentos
@@ -131,10 +130,10 @@ mvn spring-boot:run
 
 ### Modo demonstração (sem MySQL)
 
-Usa um banco H2 em memória; os dados somem ao encerrar.
+Usa um banco H2 em memória; os dados somem ao encerrar. Só nesse perfil, se `ADMIN_PASSWORD` não for definida,
+existe um administrador de apresentação (login `admin`, senha `Demo@2026`).
 
 ```bash
-export ADMIN_PASSWORD=<redacted>
 mvn spring-boot:run -Dspring-boot.run.profiles=demo
 ```
 
@@ -195,8 +194,10 @@ No exemplo do passo 3: serviço 250,00 + película 25,00 + garantia 45,00 = 320,
 subtotal de 440,00; o desconto à vista (acima de R$ 300) é de 10% (44,00), e o total é **396,00**.
 
 Adicionais disponíveis: `PELICULA_PROTETORA` (+R$ 25,00), `GARANTIA_ESTENDIDA` (+R$ 45,00) e `URGENCIA` (+30% sobre o
-subtotal acumulado, por isso a ordem dos adicionais altera o resultado). Descontos: `SEM_DESCONTO` e `A_VISTA`
-(acima de R$ 300: 10%; acima de R$ 500: 15%).
+subtotal acumulado, por isso a ordem dos adicionais altera o resultado). Descontos: `SEM_DESCONTO`, `A_VISTA`
+(acima de R$ 300: 10%; acima de R$ 500: 15%) e `POR_DATA` (promoção com percentual e data limite, informados nos
+campos `descontoPercentual`, de 0 a 100, e `descontoValidoAte`, no formato `AAAA-MM-DD` e não no passado; os dois
+campos só valem para `POR_DATA`). O desconto é calculado na criação do orçamento e fica gravado como valor fixo.
 
 ## Testes
 
@@ -212,7 +213,8 @@ mvn test
 ## Segurança
 
 - Senhas guardadas apenas como **hash BCrypt**; política mínima de senha (8 a 72 caracteres, letras e números).
-- Sem credenciais no código: banco e administrador vêm de variáveis de ambiente; não existe senha padrão.
+- Sem credenciais no código: banco e administrador vêm de variáveis de ambiente; não existe senha padrão de
+  administrador (a única exceção é o perfil `demo`, com banco em memória descartável).
 - Sessão **stateless**; rotas fora de `/api/**` são negadas; `DELETE` e gestão de usuários só para ADMIN.
 - Cabeçalho `Content-Security-Policy` restritivo, erros sem stack trace nem mensagens internas, log de SQL
   desligado e JSON com campo desconhecido rejeitado.
@@ -244,7 +246,7 @@ src/main/java/umc/devapp/assistencia/
 ├── seguranca/              Spring Security, usuários e papéis
 └── configuracao/           injeção de dependências
 src/main/resources/static/  interface web (login, clientes, novo orçamento, orçamentos)
-docs/diagramas/             diagramas de classes e de sequência (mantidos pela autora)
+m1/                         versão web (M1): projeto NetBeans JSP + Servlet e assistencia.sql
 ```
 
 ## Autora
