@@ -1,24 +1,35 @@
 package br.com.commandfactory.controller;
+
 import dao.ClienteDAO;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import model.Cliente;
+import util.Validador;
+
 public class CadastraAssistenciaClienteAction implements ICommand {
+
     @Override
     public String executar(HttpServletRequest request, HttpServletResponse response) throws Exception {
         ClienteDAO dao = new ClienteDAO();
         try {
-            String nome = request.getParameter("txtnome_cliente");
-            String telefone = request.getParameter("txttelefone_cliente");
+            // Builder monta o objeto; limpar() tira espaços e soDigitos() deixa só números
+            Cliente obj = new Cliente.Builder()
+                    .nome(Validador.limpar(request.getParameter("txtnome_cliente")))
+                    .telefone(Validador.limpar(request.getParameter("txttelefone_cliente")))
+                    .email(Validador.limpar(request.getParameter("txtemail_cliente")))
+                    .bairro(Validador.limpar(request.getParameter("txtbairro_cliente")))
+                    .endereco(Validador.limpar(request.getParameter("txtendereco_cliente")))
+                    .cidade(Validador.limpar(request.getParameter("txtcidade_cliente")))
+                    .estado(Validador.limpar(request.getParameter("txtestado_cliente")).toUpperCase())
+                    .cep(Validador.soDigitos(request.getParameter("txtcep_cliente")))
+                    .dataCadastro(Validador.hoje()) // a data de cadastro é automática
+                    .build();
             // validação no servidor: o "required" do HTML aceita só espaços em branco
-            if (nome == null || nome.trim().isEmpty() || telefone == null || telefone.trim().isEmpty()) {
-                request.setAttribute("msg", "Informe o nome e o telefone do cliente.");
+            String erro = obj.validar();
+            if (erro != null) {
+                request.setAttribute("msg", erro);
                 return "erro.jsp";
             }
-            Cliente obj = new Cliente();
-            obj.setNome(nome.trim());
-            obj.setTelefone(telefone.trim());
-            obj.setEmail(request.getParameter("txtemail_cliente"));
             dao.cadastrar(obj);
             request.setAttribute("msg", "Cliente cadastrado com sucesso.");
             return "resultado.jsp";

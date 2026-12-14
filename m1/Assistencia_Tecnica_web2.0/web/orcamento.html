@@ -1,108 +1,180 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
--->
-<!DOCTYPE html>
 <html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assistência Técnica - Orçamento</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Assistência Técnica - Orçamento</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="navbar-app">
+            <div class="brand">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>Assistência Técnica</span>
+            </div>
+        </header>
+        <main class="page-wrapper">
+            <nav class="nav-links">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
+                <a href="aparelho.html"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
+                <a href="orcamento.html" class="active"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
+                <a href="peca.html"><i class="fa-solid fa-box"></i> Peça</a>
+                <a href="servico.html"><i class="fa-solid fa-gear"></i> Serviço</a>
+                <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
+                <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
+            </nav>
+            <!-- CADASTRAR ORÇAMENTO -->
+            <form class="panel-card" action="ManterOrcamento" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-plus"></i>
+                    <h2>Cadastrar Orçamento</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <p style="grid-column: 1 / -1; color: var(--cinza-texto); font-size: 0.9rem;">
+                        O valor do orçamento é calculado automaticamente pelo sistema:
+                        soma dos serviços + peças (quantidade x preço unitário) - desconto.
+                        Cada aparelho pode ter apenas 1 orçamento.
+                    </p>
+                    <div class="form-field">
+                        <label>ID do Cliente</label>
+                        <input type="number" name="txtid_cliente" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>ID do Aparelho</label>
+                        <input type="number" name="txtid_aparelho" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Status</label>
+                        <select name="txtstatus_orcamento" required>
+                            <option value="ABERTO" selected>Aberto</option>
+                            <option value="APROVADO">Aprovado</option>
+                            <option value="RECUSADO">Recusado</option>
+                            <option value="CONCLUIDO">Concluído</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Desconto (%)</label>
+                        <input type="number" step="0.01" min="0" max="100" name="txtdesconto_orcamento" value="0" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Validade (vazio = 15 dias)</label>
+                        <input type="date" name="txtvalidade_orcamento">
+                    </div>
+                    <div class="form-field">
+                        <label>Observações</label>
+                        <input type="text" name="txtobservacoes_orcamento" placeholder="Ex.: Cliente aguarda aprovação" maxlength="255">
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="cadastrar">
+                        <input type="submit" value="Cadastrar Orcamento" class="btn btn-primary">
+                        <input type="reset" value="Limpar" class="btn btn-secondary">
+                    </div>
+                </div>
+            </form>
 
-<header class="navbar-app">
-  <div class="brand">
-    <i class="fa-solid fa-screwdriver-wrench"></i>
-    <span>Assistência Técnica</span>
-  </div>
-</header>
+            <!-- ATUALIZAR ORÇAMENTO -->
+            <form class="panel-card" action="ManterOrcamento" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-pen"></i>
+                    <h2>Atualizar Orçamento</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Orçamento</label>
+                        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>ID do Cliente</label>
+                        <input type="number" name="txtid_cliente" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>ID do Aparelho</label>
+                        <input type="number" name="txtid_aparelho" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Status</label>
+                        <select name="txtstatus_orcamento" required>
+                            <option value="ABERTO">Aberto</option>
+                            <option value="APROVADO">Aprovado</option>
+                            <option value="RECUSADO">Recusado</option>
+                            <option value="CONCLUIDO">Concluído</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Desconto (%)</label>
+                        <input type="number" step="0.01" min="0" max="100" name="txtdesconto_orcamento" value="0" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Validade</label>
+                        <input type="date" name="txtvalidade_orcamento" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Observações</label>
+                        <input type="text" name="txtobservacoes_orcamento" placeholder="Ex.: Desconto de fidelidade" maxlength="255">
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="atualizar">
+                        <input type="submit" value="Atualizar Orcamento" class="btn btn-primary">
+                        <input type="reset" value="Limpar" class="btn btn-secondary">
+                    </div>
+                </div>
+            </form>
 
-<main class="page-wrapper">
+            <!-- DELETAR ORÇAMENTO -->
+            <form class="panel-card" action="ManterOrcamento" method="POST" onsubmit="return confirm('Deseja realmente excluir este orçamento?');">
+                <div class="panel-header">
+                    <i class="fa-solid fa-trash"></i>
+                    <h2>Deletar Orçamento</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Orçamento</label>
+                        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="delete">
+                        <input type="submit" value="Excluir Orcamento" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
+                    </div>
+                </div>
+            </form>
 
-  <nav class="nav-links">
-    <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
-    <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
-    <a href="aparelho.html"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
-    <a href="orcamento.html" class="active"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
-    <a href="peca.html"><i class="fa-solid fa-box"></i> Peça</a>
-    <a href="servico.html"><i class="fa-solid fa-gear"></i> Serviço</a>
-    <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
-    <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
-  </nav>
+            <!-- CONSULTAR ORÇAMENTO POR ID (recalcula o valor ao consultar) -->
+            <form class="panel-card" action="ManterOrcamento" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <h2>Consultar Orçamento por ID</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Orçamento</label>
+                        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="consultaByld">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> Consultar por ID
+                        </button>
+                    </div>
+                </div>
+            </form>
 
-  <!-- CADASTRAR ORÇAMENTO -->
-  <form class="panel-card" action="ManterOrcamento" method="POST">
-    <div class="panel-header">
-      <i class="fa-solid fa-plus"></i>
-      <h2>Cadastrar Orçamento</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Cliente</label>
-        <input type="number" name="txtid_cliente" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-field">
-        <label>Valor Total (R$)</label>
-        <input type="number" step="0.01" name="txtvalor_orcamento" placeholder="Ex.: 250.00" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="cadastrar">
-        <input type="submit" value="Cadastrar Orcamento" class="btn btn-primary">
-        <input type="reset" value="Limpar" class="btn btn-secondary">
-      </div>
-    </div>
-  </form>
-
-  <!-- ATUALIZAR ORÇAMENTO -->
-  <form class="panel-card" action="ManterOrcamento" method="POST">
-    <div class="panel-header">
-      <i class="fa-solid fa-pen"></i>
-      <h2>Atualizar Orçamento</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Orçamento</label>
-        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-field">
-        <label>ID do Cliente</label>
-        <input type="number" name="txtid_cliente" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-field">
-        <label>Valor Total (R$)</label>
-        <input type="number" step="0.01" name="txtvalor_orcamento" placeholder="Ex.: 300.00" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="atualizar">
-        <input type="submit" value="Atualizar Orcamento" class="btn btn-primary">
-        <input type="reset" value="Limpar" class="btn btn-secondary">
-      </div>
-    </div>
-  </form>
-
-  <!-- DELETAR ORÇAMENTO -->
-  <form class="panel-card" action="ManterOrcamento" method="POST" onsubmit="return confirm('Deseja realmente excluir este orçamento?');">
-    <div class="panel-header">
-      <i class="fa-solid fa-trash"></i>
-      <h2>Deletar Orçamento</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Orçamento</label>
-        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="delete">
-        <input type="submit" value="Excluir Orcamento" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
-      </div>
-    </div>
-  </form>
-
-</main>
-
-</body>
+            <!-- CONSULTAR TODOS OS ORÇAMENTOS -->
+            <form class="panel-card" action="ManterOrcamento" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h2>Consultar Todos os Orçamentos</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="consultaTodos">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> Listar Orçamentos
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </body>
 </html>

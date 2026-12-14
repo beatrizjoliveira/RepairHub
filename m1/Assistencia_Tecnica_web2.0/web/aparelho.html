@@ -1,111 +1,191 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assistência Técnica - Aparelho</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Assistência Técnica - Aparelho</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="navbar-app">
+            <div class="brand">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>Assistência Técnica</span>
+            </div>
+        </header>
+        <main class="page-wrapper">
+            <nav class="nav-links">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
+                <a href="aparelho.html" class="active"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
+                <a href="orcamento.html"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
+                <a href="peca.html"><i class="fa-solid fa-box"></i> Peça</a>
+                <a href="servico.html"><i class="fa-solid fa-gear"></i> Serviço</a>
+                <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
+                <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
+            </nav>
+            <!-- CADASTRAR APARELHO (o ID é gerado pelo banco e a data de entrada pelo sistema) -->
+            <form class="panel-card" action="ManterAparelho" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-plus"></i>
+                    <h2>Cadastrar Aparelho</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>Sistema Operacional</label>
+                        <input type="text" name="txtsistemaoperacional_aparelho" placeholder="Ex.: Android 13" maxlength="50" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Armazenamento</label>
+                        <input type="text" name="txtarmazenamento_aparelho" placeholder="Ex.: 128 GB" maxlength="30" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Defeito / Avaliação</label>
+                        <input type="text" name="txtavaliacao_aparelho" placeholder="Ex.: Tela trincada" maxlength="255" required>
+                    </div>
+                    <div class="form-field">
+                        <label>IMEI (15 dígitos)</label>
+                        <input type="text" name="txtimei_aparelho" placeholder="Ex.: 356938035643809" maxlength="15" pattern="[0-9]{15}" title="15 dígitos numéricos" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Cor</label>
+                        <input type="text" name="txtcor_aparelho" placeholder="Ex.: Preto" maxlength="30" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Estado de Conservação</label>
+                        <select name="txtconservacao_aparelho" required>
+                            <option value="Excelente">Excelente</option>
+                            <option value="Bom" selected>Bom</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Ruim">Ruim</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Acessórios (opcional)</label>
+                        <input type="text" name="txtacessorios_aparelho" placeholder="Ex.: Carregador e capa" maxlength="150">
+                    </div>
+                    <div class="form-field">
+                        <label>Número de Série (opcional)</label>
+                        <input type="text" name="txtnumeroserie_aparelho" placeholder="Ex.: R58M123ABC" maxlength="50">
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="cadastrar">
+                        <input type="submit" value="Cadastrar Aparelho" class="btn btn-primary">
+                        <input type="reset" value="Limpar" class="btn btn-secondary">
+                    </div>
+                </div>
+            </form>
 
-<header class="navbar-app">
-  <div class="brand">
-    <i class="fa-solid fa-screwdriver-wrench"></i>
-    <span>Assistência Técnica</span>
-  </div>
-</header>
+            <!-- ATUALIZAR APARELHO -->
+            <form class="panel-card" action="ManterAparelho" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-pen"></i>
+                    <h2>Atualizar Aparelho</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Aparelho</label>
+                        <input type="number" name="txtid_aparelho" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Sistema Operacional</label>
+                        <input type="text" name="txtsistemaoperacional_aparelho" placeholder="Ex.: iOS 17" maxlength="50" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Armazenamento</label>
+                        <input type="text" name="txtarmazenamento_aparelho" placeholder="Ex.: 256 GB" maxlength="30" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Defeito / Avaliação</label>
+                        <input type="text" name="txtavaliacao_aparelho" placeholder="Ex.: Bateria viciada" maxlength="255" required>
+                    </div>
+                    <div class="form-field">
+                        <label>IMEI (15 dígitos)</label>
+                        <input type="text" name="txtimei_aparelho" placeholder="Ex.: 356938035643809" maxlength="15" pattern="[0-9]{15}" title="15 dígitos numéricos" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Cor</label>
+                        <input type="text" name="txtcor_aparelho" placeholder="Ex.: Branco" maxlength="30" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Estado de Conservação</label>
+                        <select name="txtconservacao_aparelho" required>
+                            <option value="Excelente">Excelente</option>
+                            <option value="Bom" selected>Bom</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Ruim">Ruim</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Acessórios (opcional)</label>
+                        <input type="text" name="txtacessorios_aparelho" placeholder="Ex.: Somente o aparelho" maxlength="150">
+                    </div>
+                    <div class="form-field">
+                        <label>Número de Série (opcional)</label>
+                        <input type="text" name="txtnumeroserie_aparelho" placeholder="Ex.: R58M123ABC" maxlength="50">
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="atualizar">
+                        <input type="submit" value="Atualizar Aparelho" class="btn btn-primary">
+                        <input type="reset" value="Limpar" class="btn btn-secondary">
+                    </div>
+                </div>
+            </form>
 
-<main class="page-wrapper">
+            <!-- DELETAR APARELHO -->
+            <form class="panel-card" action="ManterAparelho" method="POST" onsubmit="return confirm('Deseja realmente excluir este aparelho?');">
+                <div class="panel-header">
+                    <i class="fa-solid fa-trash"></i>
+                    <h2>Deletar Aparelho</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Aparelho</label>
+                        <input type="number" name="txtid_aparelho" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="delete">
+                        <input type="submit" value="Excluir Aparelho" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
+                    </div>
+                </div>
+            </form>
 
-  <nav class="nav-links">
-    <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
-    <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
-    <a href="aparelho.html" class="active"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
-    <a href="orcamento.html"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
-    <a href="peca.html"><i class="fa-solid fa-box"></i> Peça</a>
-    <a href="servico.html"><i class="fa-solid fa-gear"></i> Serviço</a>
-    <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
-    <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
-  </nav>
+            <!-- CONSULTAR APARELHO POR ID -->
+            <form class="panel-card" action="ManterAparelho" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <h2>Consultar Aparelho por ID</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Aparelho</label>
+                        <input type="number" name="txtid_aparelho" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="consultaById">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> Consultar por ID
+                        </button>
+                    </div>
+                </div>
+            </form>
 
-  <!-- CADASTRAR APARELHO (o ID é gerado pelo banco) -->
-  <form class="panel-card" action="ManterAparelho" method="POST">
-    <div class="panel-header">
-      <i class="fa-solid fa-plus"></i>
-      <h2>Cadastrar Aparelho</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>Sistema Operacional</label>
-        <input type="text" name="txtsistemaoperacional_aparelho" placeholder="Ex.: Android 13" maxlength="50" required>
-      </div>
-      <div class="form-field">
-        <label>Armazenamento</label>
-        <input type="text" name="txtarmazenamento_aparelho" placeholder="Ex.: 128 GB" maxlength="30" required>
-      </div>
-      <div class="form-field">
-        <label>Defeito / Avaliação</label>
-        <input type="text" name="txtavaliacao_aparelho" placeholder="Ex.: Tela trincada" maxlength="255" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="cadastrar">
-        <input type="submit" value="Cadastrar Aparelho" class="btn btn-primary">
-        <input type="reset" value="Limpar" class="btn btn-secondary">
-      </div>
-    </div>
-  </form>
-
-  <!-- ATUALIZAR APARELHO -->
-  <form class="panel-card" action="ManterAparelho" method="POST">
-    <div class="panel-header">
-      <i class="fa-solid fa-pen"></i>
-      <h2>Atualizar Aparelho</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Aparelho</label>
-        <input type="number" name="txtid_aparelho" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-field">
-        <label>Sistema Operacional</label>
-        <input type="text" name="txtsistemaoperacional_aparelho" placeholder="Ex.: iOS 17" maxlength="50" required>
-      </div>
-      <div class="form-field">
-        <label>Armazenamento</label>
-        <input type="text" name="txtarmazenamento_aparelho" placeholder="Ex.: 256 GB" maxlength="30" required>
-      </div>
-      <div class="form-field">
-        <label>Defeito / Avaliação</label>
-        <input type="text" name="txtavaliacao_aparelho" placeholder="Ex.: Bateria viciada" maxlength="255" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="atualizar">
-        <input type="submit" value="Atualizar Aparelho" class="btn btn-primary">
-        <input type="reset" value="Limpar" class="btn btn-secondary">
-      </div>
-    </div>
-  </form>
-
-  <!-- DELETAR APARELHO -->
-  <form class="panel-card" action="ManterAparelho" method="POST" onsubmit="return confirm('Deseja realmente excluir este aparelho?');">
-    <div class="panel-header">
-      <i class="fa-solid fa-trash"></i>
-      <h2>Deletar Aparelho</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Aparelho</label>
-        <input type="number" name="txtid_aparelho" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="delete">
-        <input type="submit" value="Excluir Aparelho" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
-      </div>
-    </div>
-  </form>
-
-</main>
-
-</body>
+            <!-- CONSULTAR TODOS OS APARELHOS -->
+            <form class="panel-card" action="ManterAparelho" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h2>Consultar Todos os Aparelhos</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="consultaTodos">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> Listar Aparelhos
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </body>
 </html>

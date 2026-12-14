@@ -24,10 +24,14 @@ Command, Factory Method e Builder; funcionalidades inserir, deletar, atualizar, 
 mais uma que automatize algum processo de negócio; relacionamentos 1:1 e 1:n entre as entidades; apresentação em
 29 ou 30/09/2026.
 
-**Implementado:** aplicação web Java (JSP + Servlet, NetBeans Ant, Tomcat, JDBC/MySQL) com 5 entidades
-(`Cliente`, `Aparelho`, `Orcamento`, `Peca`, `Servico`); padrão Command Factory (`ICommand` + 25 ações em
-`br.com.commandfactory.controller`, instanciadas por reflexão nos servlets `Manter*`); DAOs JDBC (`AparelhoDAO`,
-`ClienteDAO`, `OrcamentoDAO`, `PecaDAO`, `ServicoDAO`); banco `assistencia` (`assistencia.sql`).
+**Implementado:** aplicação web Java (JSP + Servlet, NetBeans Ant, Tomcat, JDBC/MySQL) com 5 entidades de
+10 atributos cada (`Cliente`, `Aparelho`, `Orcamento`, `Peca`, `Servico`), com Builder interno em cada uma;
+padrão Command Factory (`ICommand` + 25 ações em `br.com.commandfactory.controller`, instanciadas por reflexão
+nos servlets `Manter*`); DAOs JDBC (`AparelhoDAO`, `ClienteDAO`, `OrcamentoDAO`, `PecaDAO`, `ServicoDAO`) com
+`PreparedStatement`; relacionamentos 1:1 (orçamento–aparelho, com `UNIQUE` no banco) e 1:n
+(cliente–orçamentos–serviços/peças); processo automatizado: o valor do orçamento é calculado pelo sistema
+(serviços + peças × quantidade − desconto) e recalculado a cada alteração; banco `assistencia`
+(`assistencia.sql`).
 
 ### M2 — API REST (versão atual)
 

@@ -1,30 +1,51 @@
 package br.com.commandfactory.controller;
-/*
- * @author beatriz
- */
+
 import dao.ServicoDAO;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import model.Servico;
+import util.Validador;
+
+/*
+ * @author beatriz
+ */
 public class AtualizaAssistenciaServicoAction implements ICommand {
+
     @Override
     public String executar(HttpServletRequest request, HttpServletResponse response) throws Exception {
         ServicoDAO dao = new ServicoDAO();
         try {
-            String tipo = request.getParameter("txttipo_servico");
-            // validação no servidor: o "required" do HTML aceita só espaços em branco
-            if (tipo == null || tipo.trim().isEmpty()) {
-                request.setAttribute("msg", "Informe o tipo de serviço.");
+            int id = Integer.parseInt(Validador.limpar(request.getParameter("txtid_servico")));
+            double preco = Validador.parseDecimal(request.getParameter("txtpreco_servico"));
+            double tempo = Validador.parseDecimal(request.getParameter("txttempo_servico"));
+            int garantia = Integer.parseInt(Validador.limpar(request.getParameter("txtgarantia_servico")));
+            String dataTexto = request.getParameter("txtdata_servico");
+            if (!Validador.dataValida(dataTexto)) {
+                request.setAttribute("msg", "Data de execução inválida.");
                 return "erro.jsp";
             }
-            Servico obj = new Servico();
-            obj.setId_servico(Integer.parseInt(request.getParameter("txtid_servico")));
-            obj.setTipo_de_servico(tipo.trim());
-            dao.atualizar(obj);
-            request.setAttribute("msg", "Serviço atualizado com sucesso.");
+            Servico obj = new Servico.Builder()
+                    .idServico(id)
+                    .tipoDeServico(Validador.limpar(request.getParameter("txttipo_servico")))
+                    .descricao(Validador.limpar(request.getParameter("txtdescricao_servico")))
+                    .preco(preco)
+                    .tempoEstimadoHoras(tempo)
+                    .garantiaDias(garantia)
+                    .tecnicoResponsavel(Validador.limpar(request.getParameter("txttecnico_servico")))
+                    .status(Validador.limpar(request.getParameter("txtstatus_servico")).toUpperCase())
+                    .dataExecucao(Validador.parseData(dataTexto))
+                    .build();
+            // validação no servidor: o "required" do HTML aceita só espaços em branco
+            String erro = obj.validar();
+            if (erro != null) {
+                request.setAttribute("msg", erro);
+                return "erro.jsp";
+            }
+            dao.atualizar(obj); // o DAO também recalcula o valor do orçamento
+            request.setAttribute("msg", "Serviço atualizado com sucesso. O valor do orçamento foi recalculado.");
             return "resultado.jsp";
         } catch (NumberFormatException ex) {
-            request.setAttribute("msg", "ID inválido.");
+            request.setAttribute("msg", "Dado numérico inválido (ID, preço, tempo ou garantia).");
             return "erro.jsp";
         } catch (Exception ex) {
             request.setAttribute("msg", "Erro ao atualizar serviço: " + ex.getMessage());

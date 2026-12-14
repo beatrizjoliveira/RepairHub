@@ -1,107 +1,185 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assistência Técnica - Peça</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Assistência Técnica - Peça</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="navbar-app">
+            <div class="brand">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>Assistência Técnica</span>
+            </div>
+        </header>
+        <main class="page-wrapper">
+            <nav class="nav-links">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
+                <a href="aparelho.html"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
+                <a href="orcamento.html"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
+                <a href="peca.html" class="active"><i class="fa-solid fa-box"></i> Peça</a>
+                <a href="servico.html"><i class="fa-solid fa-gear"></i> Serviço</a>
+                <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
+                <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
+            </nav>
+            <!-- CADASTRAR PEÇA (recalcula o valor do orçamento) -->
+            <form class="panel-card" action="ManterPeca" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-plus"></i>
+                    <h2>Cadastrar Peça</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Orçamento</label>
+                        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Tipo</label>
+                        <input type="text" name="txttipo_peca" placeholder="Ex.: Bateria" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Nome da Peça</label>
+                        <input type="text" name="txtnome_peca" placeholder="Ex.: Bateria 5000 mAh" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Unidade de Medida (opcional)</label>
+                        <input type="text" name="txtunidade_medida_peca" placeholder="Ex.: unidade" maxlength="20">
+                    </div>
+                    <div class="form-field">
+                        <label>Quantidade</label>
+                        <input type="number" name="txtqtd_peca" placeholder="Ex.: 1" min="1" max="100" step="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Preço Unitário (R$)</label>
+                        <input type="number" name="txtpreco_peca" placeholder="Ex.: 89.90" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Garantia (meses)</label>
+                        <input type="number" name="txtgarantia_peca" value="3" min="0" max="60" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Fornecedor (opcional)</label>
+                        <input type="text" name="txtfornecedor_peca" placeholder="Ex.: TechParts" maxlength="100">
+                    </div>
+                    <div class="form-field">
+                        <label>Código (opcional)</label>
+                        <input type="text" name="txtcodigo_peca" placeholder="Ex.: BT-050" maxlength="30">
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="cadastrar">
+                        <input type="submit" value="Cadastrar Peça" class="btn btn-primary">
+                        <input type="reset" value="Limpar" class="btn btn-secondary">
+                    </div>
+                </div>
+            </form>
 
-<header class="navbar-app">
-  <div class="brand">
-    <i class="fa-solid fa-screwdriver-wrench"></i>
-    <span>Assistência Técnica</span>
-  </div>
-</header>
+            <!-- ATUALIZAR PEÇA (recalcula o valor do orçamento) -->
+            <form class="panel-card" action="ManterPeca" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-pen"></i>
+                    <h2>Atualizar Peça</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID da Peça</label>
+                        <input type="number" name="txtid_peca" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Tipo</label>
+                        <input type="text" name="txttipo_peca" placeholder="Ex.: Bateria" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Nome da Peça</label>
+                        <input type="text" name="txtnome_peca" placeholder="Ex.: Bateria 5000 mAh" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Unidade de Medida (opcional)</label>
+                        <input type="text" name="txtunidade_medida_peca" placeholder="Ex.: unidade" maxlength="20">
+                    </div>
+                    <div class="form-field">
+                        <label>Quantidade</label>
+                        <input type="number" name="txtqtd_peca" placeholder="Ex.: 1" min="1" max="100" step="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Preço Unitário (R$)</label>
+                        <input type="number" name="txtpreco_peca" placeholder="Ex.: 89.90" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Garantia (meses)</label>
+                        <input type="number" name="txtgarantia_peca" value="3" min="0" max="60" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Fornecedor (opcional)</label>
+                        <input type="text" name="txtfornecedor_peca" placeholder="Ex.: TechParts" maxlength="100">
+                    </div>
+                    <div class="form-field">
+                        <label>Código (opcional)</label>
+                        <input type="text" name="txtcodigo_peca" placeholder="Ex.: BT-050" maxlength="30">
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="atualizar">
+                        <input type="submit" value="Atualizar Peca" class="btn btn-primary">
+                        <input type="reset" value="Limpar" class="btn btn-secondary">
+                    </div>
+                </div>
+            </form>
 
-<main class="page-wrapper">
+            <!-- DELETAR PEÇA (recalcula o valor do orçamento) -->
+            <form class="panel-card" action="ManterPeca" method="POST" onsubmit="return confirm('Deseja realmente excluir esta peça?');">
+                <div class="panel-header">
+                    <i class="fa-solid fa-trash"></i>
+                    <h2>Deletar Peça</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID da Peça</label>
+                        <input type="number" name="txtid_peca" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="deletar">
+                        <input type="submit" value="Excluir Peça" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
+                    </div>
+                </div>
+            </form>
 
-  <nav class="nav-links">
-    <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
-    <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
-    <a href="aparelho.html"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
-    <a href="orcamento.html"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
-    <a href="peca.html" class="active"><i class="fa-solid fa-box"></i> Peça</a>
-    <a href="servico.html"><i class="fa-solid fa-gear"></i> Serviço</a>
-    <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
-    <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
-  </nav>
+            <!-- CONSULTAR PEÇA POR ID -->
+            <form class="panel-card" action="ManterPeca" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <h2>Consultar Peça por ID</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID da Peça</label>
+                        <input type="number" name="txtid_peca" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="consultaByld">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> Consultar por ID
+                        </button>
+                    </div>
+                </div>
+            </form>
 
-  <!-- CADASTRAR PEÇA -->
-  <form class="panel-card" action="ManterPeca" method="POST">
-    <div class="panel-header">
-      <i class="fa-solid fa-plus"></i>
-      <h2>Cadastrar Peça</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Orçamento</label>
-        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-field">
-        <label>Quantidade</label>
-        <input type="number" name="txtqtd_peca" placeholder="Ex.: 5" required>
-      </div>
-      <div class="form-field">
-        <label>Tipo</label>
-        <input type="text" name="txttipo_peca" placeholder="Ex.: Bateria" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="cadastrar">
-        <input type="submit" value="Cadastrar Peça" class="btn btn-primary">
-        <input type="reset" value="Limpar" class="btn btn-secondary">
-      </div>
-    </div>
-  </form>
-
-  <!-- ATUALIZAR PEÇA -->
-  <form class="panel-card" action="ManterPeca" method="POST">
-    <div class="panel-header">
-      <i class="fa-solid fa-pen"></i>
-      <h2>Atualizar Peça</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID da Peça</label>
-        <input type="number" name="txtid_peca" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-field">
-        <label>Quantidade</label>
-        <input type="number" name="txtqtd_peca" placeholder="Ex.: 5" required>
-      </div>
-      <div class="form-field">
-        <label>Tipo</label>
-        <input type="text" name="txttipo_peca" placeholder="Ex.: Bateria" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="atualizar">
-        <input type="submit" value="Atualizar Peca" class="btn btn-primary">
-        <input type="reset" value="Limpar" class="btn btn-secondary">
-      </div>
-    </div>
-  </form>
-
-  <!-- DELETAR PEÇA -->
-  <form class="panel-card" action="ManterPeca" method="POST" onsubmit="return confirm('Deseja realmente excluir esta peça?');">
-    <div class="panel-header">
-      <i class="fa-solid fa-trash"></i>
-      <h2>Deletar Peça</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID da Peça</label>
-        <input type="number" name="txtid_peca" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="deletar">
-        <input type="submit" value="Excluir Peça" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
-      </div>
-    </div>
-  </form>
-
-</main>
-
-</body>
+            <!-- CONSULTAR TODAS AS PEÇAS -->
+            <form class="panel-card" action="ManterPeca" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h2>Consultar Todas as Peças</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="consultaTodos">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> Listar Peças
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </body>
 </html>

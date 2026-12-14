@@ -1,105 +1,193 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
--->
-
-<!DOCTYPE html>
 <html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assistência Técnica - Serviço</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Assistência Técnica - Serviço</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="navbar-app">
+            <div class="brand">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>Assistência Técnica</span>
+            </div>
+        </header>
+        <main class="page-wrapper">
+            <nav class="nav-links">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
+                <a href="aparelho.html"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
+                <a href="orcamento.html"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
+                <a href="peca.html"><i class="fa-solid fa-box"></i> Peça</a>
+                <a href="servico.html" class="active"><i class="fa-solid fa-gear"></i> Serviço</a>
+                <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
+                <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
+            </nav>
+            <!-- CADASTRAR SERVIÇO (recalcula o valor do orçamento) -->
+            <form class="panel-card" action="ManterServico" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-plus"></i>
+                    <h2>Cadastrar Serviço</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Orçamento</label>
+                        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Nome / Tipo do Serviço</label>
+                        <input type="text" name="txttipo_servico" placeholder="Ex.: Troca de Conector" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Descrição (opcional)</label>
+                        <input type="text" name="txtdescricao_servico" placeholder="Ex.: Substituição do conector de carga" maxlength="255">
+                    </div>
+                    <div class="form-field">
+                        <label>Preço (R$)</label>
+                        <input type="number" name="txtpreco_servico" placeholder="Ex.: 80.00" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Tempo Estimado (horas)</label>
+                        <input type="number" name="txttempo_servico" placeholder="Ex.: 1.5" min="0" max="999" step="0.01" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Garantia (dias)</label>
+                        <input type="number" name="txtgarantia_servico" value="90" min="0" max="3650" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Técnico Responsável</label>
+                        <input type="text" name="txttecnico_servico" placeholder="Ex.: Carlos Lima" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Status</label>
+                        <select name="txtstatus_servico" required>
+                            <option value="PENDENTE" selected>Pendente</option>
+                            <option value="EM_ANDAMENTO">Em andamento</option>
+                            <option value="CONCLUIDO">Concluído</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Data de Execução (opcional)</label>
+                        <input type="date" name="txtdata_servico">
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="cadastrar">
+                        <input type="submit" value="Cadastrar Serviços" class="btn btn-primary">
+                        <input type="reset" value="Limpar" class="btn btn-secondary">
+                    </div>
+                </div>
+            </form>
 
-<header class="navbar-app">
-  <div class="brand">
-    <i class="fa-solid fa-screwdriver-wrench"></i>
-    <span>Assistência Técnica</span>
-  </div>
-</header>
+            <!-- ATUALIZAR SERVIÇO (recalcula o valor do orçamento) -->
+            <form class="panel-card" action="ManterServico" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-pen"></i>
+                    <h2>Atualizar Serviço</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Serviço</label>
+                        <input type="number" name="txtid_servico" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Nome / Tipo do Serviço</label>
+                        <input type="text" name="txttipo_servico" placeholder="Ex.: Troca de Display" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Descrição (opcional)</label>
+                        <input type="text" name="txtdescricao_servico" placeholder="Ex.: Substituição do display" maxlength="255">
+                    </div>
+                    <div class="form-field">
+                        <label>Preço (R$)</label>
+                        <input type="number" name="txtpreco_servico" placeholder="Ex.: 80.00" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Tempo Estimado (horas)</label>
+                        <input type="number" name="txttempo_servico" placeholder="Ex.: 1.5" min="0" max="999" step="0.01" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Garantia (dias)</label>
+                        <input type="number" name="txtgarantia_servico" value="90" min="0" max="3650" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Técnico Responsável</label>
+                        <input type="text" name="txttecnico_servico" placeholder="Ex.: Carlos Lima" maxlength="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Status</label>
+                        <select name="txtstatus_servico" required>
+                            <option value="PENDENTE">Pendente</option>
+                            <option value="EM_ANDAMENTO">Em andamento</option>
+                            <option value="CONCLUIDO">Concluído</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Data de Execução (opcional)</label>
+                        <input type="date" name="txtdata_servico">
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="atualizar">
+                        <input type="submit" value="Atualizar Serviço" class="btn btn-primary">
+                        <input type="reset" value="Limpar" class="btn btn-secondary">
+                    </div>
+                </div>
+            </form>
 
-<main class="page-wrapper">
+            <!-- DELETAR SERVIÇO (recalcula o valor do orçamento) -->
+            <form class="panel-card" action="ManterServico" method="POST" onsubmit="return confirm('Deseja realmente excluir este serviço?');">
+                <div class="panel-header">
+                    <i class="fa-solid fa-trash"></i>
+                    <h2>Deletar Serviço</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Serviço</label>
+                        <input type="number" name="txtid_servico" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="delete">
+                        <input type="submit" value="Excluir Serviço" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
+                    </div>
+                </div>
+            </form>
 
-  <nav class="nav-links">
-    <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
-    <a href="cliente.html"><i class="fa-solid fa-user"></i> Cliente</a>
-    <a href="aparelho.html"><i class="fa-solid fa-mobile-screen"></i> Aparelho</a>
-    <a href="orcamento.html"><i class="fa-solid fa-file-lines"></i> Orçamento</a>
-    <a href="peca.html"><i class="fa-solid fa-box"></i> Peça</a>
-    <a href="servico.html" class="active"><i class="fa-solid fa-gear"></i> Serviço</a>
-    <a href="clientes.html"><i class="fa-solid fa-magnifying-glass"></i> Consultar Todos</a>
-    <a href="consultar_cliente_id.html"><i class="fa-solid fa-hashtag"></i> Consultar por ID</a>
-  </nav>
+            <!-- CONSULTAR SERVIÇO POR ID -->
+            <form class="panel-card" action="ManterServico" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <h2>Consultar Serviço por ID</h2>
+                </div>
+                <div class="panel-body form-grid">
+                    <div class="form-field">
+                        <label>ID do Serviço</label>
+                        <input type="number" name="txtid_servico" placeholder="Ex.: 1" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="consultaById">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> Consultar por ID
+                        </button>
+                    </div>
+                </div>
+            </form>
 
-  <!-- CADASTRAR SERVIÇO -->
-  <form class="panel-card" action="ManterServico" method="POST">
-    <div class="panel-header">
-      <i class="fa-solid fa-plus"></i>
-      <h2>Cadastrar Serviço</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Orçamento</label>
-        <input type="number" name="txtid_orcamento" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-field">
-        <label>Nome / Descrição do Serviço</label>
-        <input type="text" name="txttipo_servico" placeholder="Ex.: Troca de Conector" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="cadastrar">
-        <input type="submit" value="Cadastrar Serviços" class="btn btn-primary">
-        <input type="reset" value="Limpar" class="btn btn-secondary">
-      </div>
-    </div>
-  </form>
-
-  <!-- ATUALIZAR SERVIÇO -->
-  <form class="panel-card" action="ManterServico" method="POST">
-    <div class="panel-header">
-      <i class="fa-solid fa-pen"></i>
-      <h2>Atualizar Serviço</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Serviço</label>
-        <input type="number" name="txtid_servico" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-field">
-        <label>Nome / Descrição do Serviço</label>
-        <input type="text" name="txttipo_servico" placeholder="Ex.: Troca de Display" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="atualizar">
-        <input type="submit" value="Atualizar Serviço" class="btn btn-primary">
-        <input type="reset" value="Limpar" class="btn btn-secondary">
-      </div>
-    </div>
-  </form>
-
-  <!-- DELETAR SERVIÇO -->
-  <form class="panel-card" action="ManterServico" method="POST" onsubmit="return confirm('Deseja realmente excluir este serviço?');">
-    <div class="panel-header">
-      <i class="fa-solid fa-trash"></i>
-      <h2>Deletar Serviço</h2>
-    </div>
-    <div class="panel-body form-grid">
-      <div class="form-field">
-        <label>ID do Serviço</label>
-        <input type="number" name="txtid_servico" placeholder="Ex.: 1" min="1" required>
-      </div>
-      <div class="form-actions">
-        <input type="hidden" name="btnop" value="delete">
-        <input type="submit" value="Excluir Serviço" class="btn" style="background:var(--vermelho); color:#fff; cursor:pointer;">
-      </div>
-    </div>
-  </form>
-
-</main>
-
-</body>
+            <!-- CONSULTAR TODOS OS SERVIÇOS -->
+            <form class="panel-card" action="ManterServico" method="POST">
+                <div class="panel-header">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h2>Consultar Todos os Serviços</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="form-actions">
+                        <input type="hidden" name="btnop" value="consultaTodos">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> Listar Serviços
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </body>
 </html>
