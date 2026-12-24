@@ -1,4 +1,4 @@
-# Assistência Técnica de Celulares — API REST
+# RepairHub — Assistência Técnica de Celulares
 
 Sistema de gerenciamento de serviços de uma oficina de manutenção de celular (projeto **G26**, disciplina
 *Padrões de Projeto*, 5º semestre, UMC — Engenharia de Software). A API registra clientes e orçamentos, calcula o valor
